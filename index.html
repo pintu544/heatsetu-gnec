@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeatSetu — climate-safe shift planner for outdoor workers</title>
+<meta name="description" content="HeatSetu turns temperature and humidity into a work, rest and water plan for outdoor workers. SDG 13 Climate Action. Synthetic demo data, not a forecast.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="brand">☀ HeatSetu</p>
+      <button id="langToggle" class="lang" type="button">हिंदी</button>
+    </div>
+    <h1 data-i18n="h1">How long can you safely work in this heat?</h1>
+    <p class="sub" data-i18n="sub">Weather apps show temperature. HeatSetu answers the worker's question: work how many minutes, rest how many, drink how much — hour by hour.</p>
+    <p class="sdg">UN SDG 13 · Climate Action · resilience for outdoor workers</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2 data-i18n="scenario">1 · Pick a shift</h2>
+    <div class="chips" id="scenarioChips"></div>
+    <p class="note" data-i18n="synthetic">Demo shifts use synthetic hourly temperature/humidity — labelled, not a live forecast. Adjust the peak below to match your day.</p>
+    <div class="grid2">
+      <label><span data-i18n="tempAdj">Peak temperature adjustment</span>
+        <input type="range" id="tempAdj" min="-5" max="5" step="1" value="0">
+        <output id="tempAdjOut">+0°C</output></label>
+      <label><span data-i18n="rhAdj">Humidity adjustment</span>
+        <input type="range" id="rhAdj" min="-20" max="20" step="5" value="0">
+        <output id="rhAdjOut">+0%</output></label>
+    </div>
+    <div class="grid2">
+      <fieldset>
+        <legend data-i18n="workload">Workload</legend>
+        <div class="seg" id="workloadSeg">
+          <button type="button" data-w="light">Light</button>
+          <button type="button" data-w="moderate">Moderate</button>
+          <button type="button" data-w="heavy">Heavy</button>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="acclimatised" checked>
+        <span data-i18n="accl">Used to this heat (working outdoors 1+ weeks)</span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="plan">2 · Your hour-by-hour plan</h2>
+    <div class="stats" id="stats"></div>
+    <div id="alert"></div>
+    <div class="hours" id="hours"></div>
+    <button id="csvBtn" class="primary" type="button" data-i18n="csv">Download plan (CSV)</button>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="ready">3 · Heat-readiness checklist</h2>
+    <div class="ready-head"><strong id="readyPct">0%</strong><div class="bar"><div id="readyBar"></div></div></div>
+    <div id="checklist"></div>
+    <ul id="missing" class="missing"></ul>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="crew">4 · For NGOs &amp; contractors: crew planner</h2>
+    <label><span data-i18n="workers">Workers on this shift</span>
+      <input type="number" id="workers" min="1" max="500" value="20"></label>
+    <div class="stats" id="crewStats"></div>
+    <p class="note" data-i18n="crewNote">Shade seats assume rest is staggered evenly across the peak hour. Water is drinking water only — add extra for washing/cooling.</p>
+  </section>
+
+  <section class="card">
+    <h2>Method, honestly</h2>
+    <ul class="method">
+      <li><strong>Heat index</strong> uses the Rothfusz regression (US National Weather Service) from temperature + humidity — humidity is why 35°C can feel like 47°C.</li>
+      <li><strong>Risk bands</strong> follow NWS-style thresholds: caution ≥27°C, extreme caution ≥32°C, danger ≥41°C, extreme danger ≥54°C feels-like (stop work).</li>
+      <li><strong>Work/rest and hydration</strong> tables are conservative planning guidance by workload; unacclimatised workers rest more. This is not medical advice — anyone dizzy, nauseous or confused needs shade, water and medical help immediately.</li>
+      <li><strong>Data:</strong> all demo shifts are synthetic and labelled. HeatSetu makes no live-forecast claim; a production version would plug in IMD/local weather feeds and ward-level shade/water maps with NGO partners.</li>
+      <li><strong>SDG 13:</strong> target 13.1 (resilience to climate hazards) and 13.3 (climate education) — turning a hazard forecast into a concrete daily plan for the workers most exposed to it.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>HeatSetu prep prototype for GNEC Hackathon 2027 Winter (SDG 13), built before the event window and disclosed as prep — to be refreshed in-window before any submission. Synthetic data only · not medical advice · no accounts, no tracking.</p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
